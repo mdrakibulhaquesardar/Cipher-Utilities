@@ -6,9 +6,18 @@ import 'package:cipher_utilities/cipher_utilities.dart';
 import 'package:flutter/src/widgets/image.dart';
 
 import 'Utilis/Encrypt.dart';
+import 'Utilis/aes_chiper.dart';
 import 'Utilis/random.dart';
 
 class Cipher  {
+
+  static String encryptAES(String text, String secretKey) {
+    return AESCipher.encryptAES(text, secretKey);
+  }
+
+  static String decryptAES(String encryptedText, String secretKey) {
+    return AESCipher.decryptAES(encryptedText, secretKey);
+  }
 
   static String encryptPassword(String password) {
     return EncryptForge.encryptPassword(password);
